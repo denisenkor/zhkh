@@ -27,6 +27,7 @@ from .connectors.crimeagasnet import (
 from .connectors.crimea_ecor import CrimeaEcorClient, CrimeaEcorConnectionError
 from .connectors.eisgkh import EisgkhClient, EisgkhConnectionError
 from .connectors.tce_crimea import TceCrimeaClient, TceCrimeaConnectionError
+from .connectors.yug_domofon import YugDomofonClient, YugDomofonConnectionError
 from .const import (
     CONF_ACCOUNT,
     CONF_PASSWORD,
@@ -38,6 +39,7 @@ from .const import (
     PROVIDER_CRIMEAGASNET,
     PROVIDER_CRIMEA_ECOR,
     PROVIDER_EISGKH,
+    PROVIDER_YUG_DOMOFON,
     UPDATE_HOUR,
 )
 
@@ -75,6 +77,8 @@ class ZhkhCoordinator(DataUpdateCoordinator):
             self.client = EisgkhClient(
                 entry.data[CONF_ACCOUNT], entry.data[CONF_PASSWORD]
             )
+        elif self.provider == PROVIDER_YUG_DOMOFON:
+            self.client = YugDomofonClient(entry.data[CONF_ACCOUNT])
         else:
             self.client = TceCrimeaClient(
                 entry.data[CONF_ACCOUNT], entry.data[CONF_PASSWORD]
@@ -175,6 +179,7 @@ class ZhkhCoordinator(DataUpdateCoordinator):
             CrimeaGasnetConnectionError,
             CrimeaEcorConnectionError,
             EisgkhConnectionError,
+            YugDomofonConnectionError,
         )
         for attempt in range(1, _UPDATE_ATTEMPTS + 1):
             try:
