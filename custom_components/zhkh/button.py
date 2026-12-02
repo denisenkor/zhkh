@@ -16,6 +16,8 @@ from .const import (
     PROVIDER_CRIMEA_ECOR_NAME,
     PROVIDER_EISGKH,
     PROVIDER_EISGKH_NAME,
+    PROVIDER_YUG_DOMOFON,
+    PROVIDER_YUG_DOMOFON_NAME,
 )
 from .coordinator import ZhkhCoordinator
 
@@ -92,6 +94,24 @@ async def async_setup_entry(
                         manufacturer=PROVIDER_EISGKH_NAME,
                         model="Лицевой счёт",
                         configuration_url="http://kaprem82.ru/",
+                    ),
+                )
+            ]
+        )
+        return
+
+    if coordinator.provider == PROVIDER_YUG_DOMOFON:
+        async_add_entities(
+            [
+                RefreshButton(
+                    coordinator,
+                    f"{entry.entry_id}_refresh",
+                    DeviceInfo(
+                        identifiers={(DOMAIN, entry.entry_id)},
+                        name=entry.title,
+                        manufacturer=PROVIDER_YUG_DOMOFON_NAME,
+                        model="Лицевой счёт",
+                        configuration_url="https://xn--c1acyedba1c2e.xn--p1ai/",
                     ),
                 )
             ]
