@@ -23,3 +23,6 @@ PROVIDER_EISGKH_NAME = "НО «РФ КРМД РК»"
 
 DEFAULT_UPDATE_DAY = 1
 UPDATE_HOUR = 6
+
+PROVIDER_YUG_DOMOFON = "yug_domofon"
+PROVIDER_YUG_DOMOFON_NAME = "Юг-Домофон"
