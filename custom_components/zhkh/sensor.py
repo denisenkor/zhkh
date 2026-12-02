@@ -20,6 +20,8 @@ from .const import (
     PROVIDER_EISGKH,
     PROVIDER_EISGKH_NAME,
     PROVIDER_TCE_NAME,
+    PROVIDER_YUG_DOMOFON,
+    PROVIDER_YUG_DOMOFON_NAME,
 )
 from .coordinator import ZhkhCoordinator
 
@@ -82,7 +84,17 @@ class ZhkhBaseSensor(CoordinatorEntity, SensorEntity):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
             name=entry.title,
-            manufacturer="ЖКХ",
+            manufacturer=(
+                PROVIDER_YUG_DOMOFON_NAME
+                if coordinator.provider == PROVIDER_YUG_DOMOFON
+                else "ЖКХ"
+            ),
+            model="Лицевой счёт",
+            configuration_url=(
+                "https://xn--c1acyedba1c2e.xn--p1ai/"
+                if coordinator.provider == PROVIDER_YUG_DOMOFON
+                else None
+            ),
         )
         self._attr_unique_id = f"{entry.entry_id}_{suffix}"
 
@@ -97,6 +109,8 @@ class ProviderSensor(ZhkhBaseSensor):
 
     @property
     def native_value(self):
+        if self.coordinator.provider == PROVIDER_YUG_DOMOFON:
+            return PROVIDER_YUG_DOMOFON_NAME
         return PROVIDER_TCE_NAME
 
 
